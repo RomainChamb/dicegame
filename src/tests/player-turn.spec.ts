@@ -34,22 +34,24 @@ class Dice {
 }
 
 class Dices {
-  dices: Dice[];
+  private dices: Dice[];
   constructor(numbers: number[]) {
     this.dices = numbers.map(number => new Dice(number));
   }
 
+  computeScore(): Score {
+    if(this.dices[0].value === 1) {
+      return new Score(100);
+    } else if (this.dices[0].value === 5) {
+      return new Score(50);
+    }
+    return new Score(0);
+  }
 }
 
 class PlayerTurnUseCase {
   execute(player: Player, diceRoll: Dices) {
-    if(diceRoll.dices[0].value === 5) {
-      player.score = new Score(50);
-    } else if (diceRoll.dices[0].value === 1) {
-      player.score = new Score(100);
-    } else {
-      player.score = new Score(0);
-    }
+    player.score = diceRoll.computeScore();
   }
 }
 
