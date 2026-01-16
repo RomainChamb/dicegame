@@ -45,8 +45,10 @@ class PlayerTurnUseCase {
   execute(player: Player, diceRoll: Dices) {
     if(diceRoll.dices[0].value === 5) {
       player.score = new Score(50);
-    } else {
+    } else if (diceRoll.dices[0].value === 1) {
       player.score = new Score(100);
+    } else {
+      player.score = new Score(0);
     }
   }
 }
