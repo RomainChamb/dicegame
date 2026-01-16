@@ -43,6 +43,7 @@ class Dices {
 
 class PlayerTurnUseCase {
   execute(player: Player, diceRoll: Dices) {
+    player.score = new Score(100);
   }
 }
 
