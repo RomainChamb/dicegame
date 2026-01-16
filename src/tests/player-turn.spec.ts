@@ -77,4 +77,17 @@ describe('Player turn', () => {
     //Assert
     expect(player.score).toEqual(new Score(50));
   });
+
+  it('a player rolling one dice [2] should score 0 points', () => {
+    // Arrange
+    const player = new Player('player1');
+    const diceRoll = new Dices([2]);
+
+    //Acte
+    const playerTurnUseCase = new PlayerTurnUseCase();
+    playerTurnUseCase.execute(player, diceRoll);
+
+    //Assert
+    expect(player.score).toEqual(new Score(0));
+  });
 });
