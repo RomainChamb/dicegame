@@ -35,13 +35,17 @@ class Dice {
     this.value = value;
   }
 
-  score() {
+  score(): number {
     if(this.value === 1) {
       return 100;
     } else if (this.value === 5) {
       return 50;
     }
     return 0;
+  }
+
+  getValue(): number {
+    return this.value;
   }
 }
 
@@ -54,7 +58,9 @@ class Dices {
   computeScore(): Score {
     let score = new Score(0);
     if(this.dices.length === 3) {
-      return score.add(200);
+      if(this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue()) {
+        return score.add(this.dices[0].getValue() * 100);
+      }
     }
     let index = 0;
     while(index < this.dices.length) {
