@@ -45,12 +45,14 @@ class Dices {
 
   computeScore(): Score {
     let score = new Score(0);
-    if(this.dices[0].value === 1) {
-      score = score.add(100);
-    } else if (this.dices[0].value === 5) {
-      score = score.add(50);
+    if(this.dices.length >= 1) {
+      if(this.dices[0].value === 1) {
+        score = score.add(100);
+      } else if (this.dices[0].value === 5) {
+        score = score.add(50);
+      }
     }
-    if(this.dices.length === 2) {
+    if(this.dices.length >= 2) {
       if(this.dices[1].value === 1) {
         score = score.add(100);
       } else if (this.dices[1].value === 5) {
