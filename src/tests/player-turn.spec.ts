@@ -60,17 +60,7 @@ class Dices {
   }
 
   computeScore(): Score {
-    if(this.dices.length === 5) {
-      if(this.hasNOfAKind(this.dices.length)) {
-        return this.computeNOfAKindScore(this.dices.length);
-      }
-    }
-    if(this.dices.length === 4) {
-      if(this.hasNOfAKind(this.dices.length)) {
-        return this.computeNOfAKindScore(this.dices.length);
-      }
-    }
-    if(this.dices.length === 3) {
+    if(this.dices.length >= 3) {
       if(this.hasNOfAKind(this.dices.length)) {
         return this.computeNOfAKindScore(this.dices.length);
       }
