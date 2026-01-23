@@ -80,7 +80,7 @@ class PlayerTurnUseCase {
   }
 }
 
-//TODO: Ajouter à nouveau le cas [1,5,1]
+
 describe('Player turn', () => {
   it.each([
     {dicesValue: [1], expectedScore: 100},
@@ -92,11 +92,12 @@ describe('Player turn', () => {
     {dicesValue: [1, 1], expectedScore: 200},
     {dicesValue: [1, 5], expectedScore: 150},
     {dicesValue: [5, 5], expectedScore: 100},
-    {dicesValue: [1, 2, 3, 5], expectedScore: 150},
-    {dicesValue: [1, 2, 3, 4, 6], expectedScore: 100},
     {dicesValue: [2, 2, 2], expectedScore: 200},
     {dicesValue: [3, 3, 3], expectedScore: 300},
-    {dicesValue: [1, 1, 1], expectedScore: 1000}
+    {dicesValue: [1, 1, 1], expectedScore: 1000},
+    {dicesValue: [1, 5, 1], expectedScore: 250},
+    {dicesValue: [1, 2, 3, 5], expectedScore: 150},
+    {dicesValue: [1, 2, 3, 4, 6], expectedScore: 100}
   ])('a player $dicesValue dices should score $expectedScore points', ({dicesValue, expectedScore}) => {
     // Arrange
     const player = new Player('player1');
