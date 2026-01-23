@@ -78,8 +78,11 @@ describe('Player turn', () => {
     {dicesValue: [6], expectedScore: 0},
     {dicesValue: [1, 1], expectedScore: 200},
     {dicesValue: [1, 5], expectedScore: 150},
-    {dicesValue: [5, 5], expectedScore: 100}
-  ])('a player [$diceValue] dices should score $expectedScore points', ({dicesValue, expectedScore}) => {
+    {dicesValue: [5, 5], expectedScore: 100},
+    {dicesValue: [5, 1, 5], expectedScore: 200},
+    {dicesValue: [1, 2, 3, 5], expectedScore: 150},
+    {dicesValue: [1, 2, 3, 4, 6], expectedScore: 100},
+  ])('a player $dicesValue dices should score $expectedScore points', ({dicesValue, expectedScore}) => {
     // Arrange
     const player = new Player('player1');
     const diceRoll = new Dices(dicesValue);
