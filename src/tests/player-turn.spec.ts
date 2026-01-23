@@ -62,17 +62,17 @@ class Dices {
   computeScore(): Score {
     if(this.dices.length === 5) {
       if(this.hasNOfAKind(this.dices.length)) {
-        return this.computeFiveOfAKindScore();
+        return this.computeNOfAKindScore(this.dices.length);
       }
     }
     if(this.dices.length === 4) {
       if(this.hasNOfAKind(this.dices.length)) {
-        return this.computeFourOfAKindScore();
+        return this.computeNOfAKindScore(this.dices.length);
       }
     }
     if(this.dices.length === 3) {
       if(this.hasNOfAKind(this.dices.length)) {
-        return this.computeThreeOfAKindScore();
+        return this.computeNOfAKindScore(this.dices.length);
       }
     }
     let score = new Score(0);
@@ -93,25 +93,11 @@ class Dices {
     return true;
   }
 
-  private computeThreeOfAKindScore(): Score {
+  private computeNOfAKindScore(number: number): Score {
     if (this.dices[0].isA(1)) {
-      return new Score(1000);
+      return new Score(1000 * 2 ** (number-3));
     }
-    return new Score(this.dices[0].getValue() * 100);
-  }
-
-  private computeFourOfAKindScore() {
-    if (this.dices[0].getValue() === 1) {
-      return new Score(2000);
-    }
-    return new Score(this.dices[0].getValue() * 200);
-  }
-
-  private computeFiveOfAKindScore() {
-    if (this.dices[0].getValue() === 1) {
-      return new Score(4000);
-    }
-    return new Score(this.dices[0].getValue() * 400);
+    return new Score(this.dices[0].getValue() * 2 ** (number-3) * 100);
   }
 }
 
