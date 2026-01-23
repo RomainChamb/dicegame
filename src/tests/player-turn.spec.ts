@@ -70,28 +70,16 @@ class PlayerTurnUseCase {
 
 describe('Player turn', () => {
   it.each([
-    {diceValue: 1, expectedScore: 100},
-    {diceValue: 5, expectedScore: 50},
-    {diceValue: 2, expectedScore: 0},
-    {diceValue: 3, expectedScore: 0},
-    {diceValue: 4, expectedScore: 0},
-    {diceValue: 6, expectedScore: 0}
-  ])('a player rolling one dice [$diceValue] should score $expectedScore points', ({diceValue, expectedScore}) => {
-    // Arrange
-    const player = new Player('player1');
-    const diceRoll = new Dices([diceValue]);
-
-    //Acte
-    const playerTurnUseCase = new PlayerTurnUseCase();
-    playerTurnUseCase.execute(player, diceRoll);
-
-    //Assert
-    expect(player.score).toEqual(new Score(expectedScore));
-  });
-  it.each([
+    {dicesValue: [1], expectedScore: 100},
+    {dicesValue: [5], expectedScore: 50},
+    {dicesValue: [2], expectedScore: 0},
+    {dicesValue: [3], expectedScore: 0},
+    {dicesValue: [4], expectedScore: 0},
+    {dicesValue: [6], expectedScore: 0},
     {dicesValue: [1, 1], expectedScore: 200},
-    { dicesValue: [1, 5], expectedScore: 150}
-  ])('a playser rolling two dice $dicesValue should score $expectedScore points', ({dicesValue, expectedScore}) => {
+    {dicesValue: [1, 5], expectedScore: 150},
+    {dicesValue: [5, 5], expectedScore: 100}
+  ])('a player [$diceValue] dices should score $expectedScore points', ({dicesValue, expectedScore}) => {
     // Arrange
     const player = new Player('player1');
     const diceRoll = new Dices(dicesValue);
@@ -102,5 +90,5 @@ describe('Player turn', () => {
 
     //Assert
     expect(player.score).toEqual(new Score(expectedScore));
-  })
+  });
 });
