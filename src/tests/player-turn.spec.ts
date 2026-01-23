@@ -30,7 +30,7 @@ class Player {
 }
 
 class Dice {
-  value: number;
+  private value: number;
   constructor(value: number) {
     this.value = value;
   }
@@ -54,18 +54,10 @@ class Dices {
   computeScore(): Score {
     let score = new Score(0);
     if(this.dices.length >= 1) {
-      if(this.dices[0].value === 1) {
         score = score.add(this.dices[0].score());
-      } else if (this.dices[0].value === 5) {
-        score = score.add(this.dices[0].score());
-      }
     }
     if(this.dices.length >= 2) {
-      if(this.dices[1].value === 1) {
         score = score.add(this.dices[1].score());
-      } else if (this.dices[1].value === 5) {
-        score = score.add(this.dices[1].score());
-      }
     }
     return score;
   }
