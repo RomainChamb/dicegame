@@ -147,6 +147,7 @@ describe('Player turn', () => {
     {dicesValue:[3, 3, 3, 3], expectedScore: 600},
     {dicesValue: [4, 4, 4, 4], expectedScore: 800},
     {dicesValue: [1, 1, 1, 1], expectedScore: 2000},
+    {dicesValue: [2, 2, 2, 1, 5], expectedScore: 350},
     {dicesValue: [2, 2, 2, 2, 2], expectedScore: 800},
     {dicesValue: [4, 4, 4, 4, 4], expectedScore: 1600},
     {dicesValue: [1, 1, 1, 1, 1], expectedScore: 4000}
