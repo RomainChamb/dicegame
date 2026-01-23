@@ -84,7 +84,8 @@ describe('Player turn', () => {
     expect(player.score).toEqual(new Score(expectedScore));
   });
   it.each([
-    {dicesValue: [1, 1], expectedScore: 200}
+    {dicesValue: [1, 1], expectedScore: 200},
+    { dicesValue: [1, 5], expectedScore: 150}
   ])('a playser rolling two dice $dicesValue should score $expectedScore points', ({dicesValue, expectedScore}) => {
     // Arrange
     const player = new Player('player1');
