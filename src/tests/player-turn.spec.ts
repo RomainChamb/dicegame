@@ -40,6 +40,7 @@ class Dices {
   }
 
   computeScore(): Score {
+    const score = new Score(0);
     if(this.dices[0].value === 1) {
       return new Score(100);
     } else if (this.dices[0].value === 5) {
@@ -75,4 +76,18 @@ describe('Player turn', () => {
     //Assert
     expect(player.score).toEqual(new Score(expectedScore));
   });
+  it.each([
+    {dicesValue: [1, 1], expectedScore: 200}
+  ])('a playser rolling two dice $dicesValue should score $expectedScore points', ({dicesValue, expectedScore}) => {
+    // Arrange
+    const player = new Player('player1');
+    const diceRoll = new Dices(dicesValue);
+
+    //Acte
+    const playerTurnUseCase = new PlayerTurnUseCase();
+    playerTurnUseCase.execute(player, diceRoll);
+
+    //Assert
+    expect(player.score).toEqual(new Score(expectedScore));
+  })
 });
