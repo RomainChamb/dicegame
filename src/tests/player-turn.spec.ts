@@ -51,7 +51,11 @@ class Dices {
       score = score.add(50);
     }
     if(this.dices.length === 2) {
-      score = score.add(100);
+      if(this.dices[1].value === 1) {
+        score = score.add(100);
+      } else if (this.dices[1].value === 5) {
+        score = score.add(50);
+      }
     }
     return score;
   }
