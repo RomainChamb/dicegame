@@ -61,17 +61,17 @@ class Dices {
 
   computeScore(): Score {
     if(this.dices.length === 5) {
-      if(this.hasFiveOfAKind()) {
+      if(this.hasNOfAKind(this.dices.length)) {
         return this.computeFiveOfAKindScore();
       }
     }
     if(this.dices.length === 4) {
-      if(this.hasFourOfAKind()) {
+      if(this.hasNOfAKind(this.dices.length)) {
         return this.computeFourOfAKindScore();
       }
     }
     if(this.dices.length === 3) {
-      if(this.hasThreeOfAKind()) {
+      if(this.hasNOfAKind(this.dices.length)) {
         return this.computeThreeOfAKindScore();
       }
     }
@@ -84,6 +84,15 @@ class Dices {
     return score;
   }
 
+  private hasNOfAKind(count: number) {
+    for(let i = 1; i < count; i++) {
+      if(this.dices[i].getValue() !== this.dices[0].getValue()) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   private computeThreeOfAKindScore(): Score {
     if (this.dices[0].isA(1)) {
       return new Score(1000);
@@ -91,23 +100,11 @@ class Dices {
     return new Score(this.dices[0].getValue() * 100);
   }
 
-  private hasThreeOfAKind() {
-    return this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue();
-  }
-
-  private hasFourOfAKind() {
-    return this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue() && this.dices[2].getValue() === this.dices[3].getValue();
-  }
-
   private computeFourOfAKindScore() {
     if (this.dices[0].getValue() === 1) {
       return new Score(2000);
     }
     return new Score(this.dices[0].getValue() * 200);
-  }
-
-  private hasFiveOfAKind() {
-    return this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue() && this.dices[2].getValue() === this.dices[3].getValue() && this.dices[3].getValue() === this.dices[4].getValue();
   }
 
   private computeFiveOfAKindScore() {
