@@ -59,6 +59,9 @@ class Dices {
     let score = new Score(0);
     if(this.dices.length === 3) {
       if(this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue()) {
+        if(this.dices[0].getValue() === 1) {
+          return score.add(1000);
+        }
         return score.add(this.dices[0].getValue() * 100);
       }
     }
