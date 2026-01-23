@@ -47,6 +47,10 @@ class Dice {
   getValue(): number {
     return this.value;
   }
+
+  isA(number: number): boolean {
+    return this.value === number;
+  }
 }
 
 class Dices {
@@ -56,21 +60,29 @@ class Dices {
   }
 
   computeScore(): Score {
-    let score = new Score(0);
     if(this.dices.length === 3) {
-      if(this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue()) {
-        if(this.dices[0].getValue() === 1) {
-          return score.add(1000);
-        }
-        return score.add(this.dices[0].getValue() * 100);
+      if(this.hasThreeOfAKind()) {
+        return this.computeThreeOfAKindScore();
       }
     }
+    let score = new Score(0);
     let index = 0;
     while(index < this.dices.length) {
         score = score.add(this.dices[index].score());
         index++;
     }
     return score;
+  }
+
+  private computeThreeOfAKindScore(): Score {
+    if (this.dices[0].isA(1)) {
+      return new Score(1000);
+    }
+    return new Score(this.dices[0].getValue() * 100);
+  }
+
+  private hasThreeOfAKind() {
+    return this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue();
   }
 }
 
@@ -80,7 +92,12 @@ class PlayerTurnUseCase {
   }
 }
 
-
+//TODO: [2,2,2,1,5]
+//TODO: [1,1,1,1,1]
+//TODO: [2,2,2,2,2]
+//TODO: [3,3,3,3]
+//TODO: [3,3,3,3,5]
+//TODO: [1,1,1,1]
 describe('Player turn', () => {
   it.each([
     {dicesValue: [1], expectedScore: 100},
