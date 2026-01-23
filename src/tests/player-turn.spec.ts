@@ -53,11 +53,10 @@ class Dices {
 
   computeScore(): Score {
     let score = new Score(0);
-    if(this.dices.length >= 1) {
-        score = score.add(this.dices[0].score());
-    }
-    if(this.dices.length >= 2) {
-        score = score.add(this.dices[1].score());
+    let index = 0;
+    while(index < this.dices.length) {
+        score = score.add(this.dices[index].score());
+        index++;
     }
     return score;
   }
