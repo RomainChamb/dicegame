@@ -61,7 +61,9 @@ class Dices {
 
   computeScore(): Score {
     if(this.dices.length === 4) {
-      return new Score(600);
+      if(this.hasFourOfAKind()) {
+        return new Score(this.dices[0].getValue() * 200);
+      }
     }
     if(this.dices.length === 3) {
       if(this.hasThreeOfAKind()) {
@@ -86,6 +88,10 @@ class Dices {
 
   private hasThreeOfAKind() {
     return this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue();
+  }
+
+  private hasFourOfAKind() {
+    return this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue() && this.dices[2].getValue() === this.dices[3].getValue();
   }
 }
 
