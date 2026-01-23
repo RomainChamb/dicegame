@@ -13,6 +13,10 @@ class Score {
   constructor(value: number) {
     this.value = value;
   }
+
+  add(score: number): Score {
+    return new Score(this.value + score);
+  }
 }
 
 class Player {
@@ -40,13 +44,16 @@ class Dices {
   }
 
   computeScore(): Score {
-    const score = new Score(0);
+    let score = new Score(0);
     if(this.dices[0].value === 1) {
-      return new Score(100);
+      score = score.add(100);
     } else if (this.dices[0].value === 5) {
-      return new Score(50);
+      score = score.add(50);
     }
-    return new Score(0);
+    if(this.dices.length === 2) {
+      score = score.add(100);
+    }
+    return score;
   }
 }
 
