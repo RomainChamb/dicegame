@@ -60,6 +60,11 @@ class Dices {
   }
 
   computeScore(): Score {
+    if(this.dices.length === 5) {
+      if(this.hasFiveOfAKind()) {
+        return this.computeFiveOfAKindScore();
+      }
+    }
     if(this.dices.length === 4) {
       if(this.hasFourOfAKind()) {
         return this.computeFourOfAKindScore();
@@ -100,6 +105,17 @@ class Dices {
     }
     return new Score(this.dices[0].getValue() * 200);
   }
+
+  private hasFiveOfAKind() {
+    return this.dices[0].getValue() === this.dices[1].getValue() && this.dices[1].getValue() === this.dices[2].getValue() && this.dices[2].getValue() === this.dices[3].getValue() && this.dices[3].getValue() === this.dices[4].getValue();
+  }
+
+  private computeFiveOfAKindScore() {
+    if (this.dices[0].getValue() === 1) {
+      return new Score(4000);
+    }
+    return new Score(this.dices[0].getValue() * 400);
+  }
 }
 
 class PlayerTurnUseCase {
@@ -109,11 +125,7 @@ class PlayerTurnUseCase {
 }
 
 //TODO: [2,2,2,1,5]
-//TODO: [1,1,1,1,1]
-//TODO: [2,2,2,2,2]
-//TODO: [3,3,3,3]
 //TODO: [3,3,3,3,5]
-//TODO: [1,1,1,1]
 // TODO: case not sorted
 describe('Player turn', () => {
   it.each([
@@ -134,7 +146,10 @@ describe('Player turn', () => {
     {dicesValue: [1, 2, 3, 4, 6], expectedScore: 100},
     {dicesValue:[3, 3, 3, 3], expectedScore: 600},
     {dicesValue: [4, 4, 4, 4], expectedScore: 800},
-    {dicesValue: [1, 1, 1, 1], expectedScore: 2000}
+    {dicesValue: [1, 1, 1, 1], expectedScore: 2000},
+    {dicesValue: [2, 2, 2, 2, 2], expectedScore: 800},
+    {dicesValue: [4, 4, 4, 4, 4], expectedScore: 1600},
+    {dicesValue: [1, 1, 1, 1, 1], expectedScore: 4000}
   ])('a player $dicesValue dices should score $expectedScore points', ({dicesValue, expectedScore}) => {
     // Arrange
     const player = new Player('player1');
