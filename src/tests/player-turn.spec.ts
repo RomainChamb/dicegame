@@ -35,6 +35,14 @@ class Dice {
     this.value = value;
   }
 
+  score() {
+    if(this.value === 1) {
+      return 100;
+    } else if (this.value === 5) {
+      return 50;
+    }
+    return 0;
+  }
 }
 
 class Dices {
@@ -47,16 +55,16 @@ class Dices {
     let score = new Score(0);
     if(this.dices.length >= 1) {
       if(this.dices[0].value === 1) {
-        score = score.add(100);
+        score = score.add(this.dices[0].score());
       } else if (this.dices[0].value === 5) {
-        score = score.add(50);
+        score = score.add(this.dices[0].score());
       }
     }
     if(this.dices.length >= 2) {
       if(this.dices[1].value === 1) {
-        score = score.add(100);
+        score = score.add(this.dices[1].score());
       } else if (this.dices[1].value === 5) {
-        score = score.add(50);
+        score = score.add(this.dices[1].score());
       }
     }
     return score;
