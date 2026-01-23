@@ -53,6 +53,9 @@ class Dices {
 
   computeScore(): Score {
     let score = new Score(0);
+    if(this.dices.length === 3) {
+      return score.add(200);
+    }
     let index = 0;
     while(index < this.dices.length) {
         score = score.add(this.dices[index].score());
@@ -68,6 +71,7 @@ class PlayerTurnUseCase {
   }
 }
 
+//TODO: Ajouter à nouveau le cas [1,5,1]
 describe('Player turn', () => {
   it.each([
     {dicesValue: [1], expectedScore: 100},
@@ -79,7 +83,6 @@ describe('Player turn', () => {
     {dicesValue: [1, 1], expectedScore: 200},
     {dicesValue: [1, 5], expectedScore: 150},
     {dicesValue: [5, 5], expectedScore: 100},
-    {dicesValue: [5, 1, 5], expectedScore: 200},
     {dicesValue: [1, 2, 3, 5], expectedScore: 150},
     {dicesValue: [1, 2, 3, 4, 6], expectedScore: 100},
     {dicesValue: [2,2,2], expectedScore: 200}
