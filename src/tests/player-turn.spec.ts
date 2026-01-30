@@ -9,13 +9,13 @@ class Name {
 
 
 class Score {
-  value: number;
+  private readonly value: number;
   constructor(value: number) {
     this.value = value;
   }
 
-  add(score: number): Score {
-    return new Score(this.value + score);
+  add(other: Score): Score {
+    return new Score(this.value + other.value);
   }
 }
 
@@ -35,13 +35,13 @@ class Dice {
     this.value = value;
   }
 
-  score(): number {
+  score(): Score {
     if(this.value === 1) {
-      return 100;
+      return new Score(100);
     } else if (this.value === 5) {
-      return 50;
+      return new Score(50);
     }
-    return 0;
+    return new Score(0);
   }
 
   getValue(): number {
@@ -60,12 +60,12 @@ class Dices {
   }
 
   computeScore(): Score {
+    let score = new Score(0);
     if(this.dices.length >= 3) {
       if(this.hasNOfAKind(this.dices.length)) {
         return this.computeNOfAKindScore(this.dices.length);
       }
     }
-    let score = new Score(0);
     let index = 0;
     while(index < this.dices.length) {
         score = score.add(this.dices[index].score());
