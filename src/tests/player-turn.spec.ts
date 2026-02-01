@@ -43,41 +43,28 @@ class Dice {
     }
     return new Score(0);
   }
-
-  getValue(): number {
-    return this.value;
-  }
-
-  isA(number: number): boolean {
-    return this.value === number;
-  }
 }
 
 class Dices {
-  private dices: Dice[];
   private readonly dicesMap: Map<number, number> = new Map([[1, 0],
     [2, 0],
     [3, 0],
     [4, 0],
     [5, 0],
     [6, 0]]);
-  constructor(numbers: number[]) {
-    this.dices = numbers.map(number => new Dice(number));
-    this.dices.forEach(dice => this.dicesMap.set(dice.getValue(), (this.dicesMap.get(dice.getValue()) ?? 0) + 1));
+  constructor(dicesValues: number[]) {
+    dicesValues.forEach(diceValue => this.dicesMap.set(diceValue, (this.dicesMap.get(diceValue) ?? 0) + 1));
   }
 
   computeScore(): Score {
     let score = new Score(0);
-    if(this.dices.length >= 3) {
-      if(this.hasNOfAKind()) {
-        score = score.add(this.computeNOfAKindScore());
-      }
-    }
     this.dicesMap.forEach((value, key) => {
       if(value < 3) {
         for(let i = 0; i < value; i++) {
           score = score.add(new Dice(key).score());
         }
+      } else if (value >= 3) {
+        score = score.add(this.computeNOfAKindScore());
       }
     });
     return score;
