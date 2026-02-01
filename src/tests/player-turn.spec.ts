@@ -55,8 +55,15 @@ class Dice {
 
 class Dices {
   private dices: Dice[];
+  private readonly dicesMap: Map<number, number> = new Map([[1, 0],
+    [2, 0],
+    [3, 0],
+    [4, 0],
+    [5, 0],
+    [6, 0]]);
   constructor(numbers: number[]) {
     this.dices = numbers.map(number => new Dice(number));
+    this.dices.forEach(dice => this.dicesMap.set(dice.getValue(), (this.dicesMap.get(dice.getValue()) ?? 0) + 1));
   }
 
   computeScore(): Score {
@@ -75,12 +82,7 @@ class Dices {
   }
 
   private hasNOfAKind(count: number) {
-    for(let i = 1; i < count; i++) {
-      if(this.dices[i].getValue() !== this.dices[0].getValue()) {
-        return false;
-      }
-    }
-    return true;
+    return [...this.dicesMap.values()].some(value => value === count);
   }
 
   private computeNOfAKindScore(number: number): Score {
