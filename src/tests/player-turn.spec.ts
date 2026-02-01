@@ -84,9 +84,6 @@ class PlayerTurnUseCase {
   }
 }
 
-//TODO: [2,2,2,1,5]
-//TODO: [3,3,3,3,5]
-// TODO: case not sorted
 describe('Player turn', () => {
   it.each([
     {dicesValue: [1], expectedScore: 100},
@@ -109,6 +106,8 @@ describe('Player turn', () => {
     {dicesValue: [1, 1, 1, 1], expectedScore: 2000},
     {dicesValue: [2, 2, 2, 1, 5], expectedScore: 350},
     {dicesValue: [2, 2, 2, 2, 2], expectedScore: 800},
+    {dicesValue: [3, 3, 3, 3, 5], expectedScore: 650},
+    {dicesValue: [1, 2, 1, 5, 1], expectedScore: 1050},
     {dicesValue: [4, 4, 4, 4, 4], expectedScore: 1600},
     {dicesValue: [1, 1, 1, 1, 1], expectedScore: 4000}
   ])('a player $dicesValue dices should score $expectedScore points', ({dicesValue, expectedScore}) => {
