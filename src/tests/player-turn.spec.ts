@@ -31,62 +31,50 @@ class Player {
 
 class Dice {
   private value: number;
+  private readonly MINIMAL_OCCURENCE_FOR_SPECIAL_SCORE_RULE = 3;
   constructor(value: number) {
     this.value = value;
   }
 
-  score(): Score {
-    if(this.value === 1) {
-      return new Score(100);
-    } else if (this.value === 5) {
-      return new Score(50);
+  score(occurence: number): Score {
+    if(occurence >= this.MINIMAL_OCCURENCE_FOR_SPECIAL_SCORE_RULE) {
+      return this.computeNOfAKindScore(occurence);
     }
-    return new Score(0);
+    return new Score(occurence * this.baseScore());
+  }
+
+  private baseScore() {
+    if (this.value === 1) return 100;
+    if (this.value === 5) return 50;
+    return 0;
+  }
+
+  private computeNOfAKindScore(occurence: number): Score {
+    if (this.value === 1) {
+      return new Score(1000 * 2 ** (occurence-3));
+    }
+    return new Score(this.value * 2 ** (occurence-3) * 100);
   }
 }
 
 class Dices {
-  private readonly dicesMap: Map<number, number> = new Map([[1, 0],
+  private readonly dices: Map<number, number> = new Map([[1, 0],
     [2, 0],
     [3, 0],
     [4, 0],
     [5, 0],
     [6, 0]]);
+
   constructor(dicesValues: number[]) {
-    dicesValues.forEach(diceValue => this.dicesMap.set(diceValue, (this.dicesMap.get(diceValue) ?? 0) + 1));
+    dicesValues.forEach(diceValue => this.dices.set(diceValue, (this.dices.get(diceValue) ?? 0) + 1));
   }
 
   computeScore(): Score {
     let score = new Score(0);
-    this.dicesMap.forEach((value, key) => {
-      if(value < 3) {
-        for(let i = 0; i < value; i++) {
-          score = score.add(new Dice(key).score());
-        }
-      } else if (value >= 3) {
-        score = score.add(this.computeNOfAKindScore());
-      }
+    this.dices.forEach((occurence, diceValue) => {
+      score = score.add(new Dice(diceValue).score(occurence));
     });
     return score;
-  }
-
-  private hasNOfAKind() {
-    return [...this.dicesMap.values()].some(value => value >= 3);
-  }
-
-  private computeNOfAKindScore(): Score {
-    let diceValue: number = 0;
-    let diceOccurences: number = 0;
-    this.dicesMap.forEach((value, key) => {
-      if(value >= 3) {
-        diceValue = key;
-        diceOccurences = value;
-      }
-    });
-    if (diceValue === 1) {
-      return new Score(1000 * 2 ** (diceOccurences-3));
-    }
-    return new Score(diceValue * 2 ** (diceOccurences-3) * 100);
   }
 }
 
