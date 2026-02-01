@@ -10,8 +10,13 @@ class Name {
 
 class Score {
   private readonly value: number;
-  constructor(value: number) {
+
+  private constructor(value: number) {
     this.value = value;
+  }
+
+  public static of(value: number): Score {
+    return new Score(value);
   }
 
   add(other: Score): Score {
@@ -24,40 +29,31 @@ class Player {
   score: Score;
   constructor(playerName: string) {
     this.name = new Name(playerName);
-    this.score = new Score(0);
+    this.score = Score.of(0);
   }
 
 }
 
 class Dice {
   private value: number;
-  private readonly MINIMAL_OCCURENCE_FOR_SPECIAL_SCORE_RULE = 3;
-  constructor(value: number) {
+  private constructor(value: number) {
     this.value = value;
   }
 
-  score(occurence: number): Score {
-    if(occurence >= this.MINIMAL_OCCURENCE_FOR_SPECIAL_SCORE_RULE) {
-      return this.computeNOfAKindScore(occurence);
-    }
-    return new Score(occurence * this.baseScore());
+  public static of(value: number): Dice {
+    return new Dice(value);
   }
 
-  private baseScore() {
+  public baseScore(): number {
     if (this.value === 1) return 100;
     if (this.value === 5) return 50;
     return 0;
   }
-
-  private computeNOfAKindScore(occurence: number): Score {
-    if (this.value === 1) {
-      return new Score(1000 * 2 ** (occurence-3));
-    }
-    return new Score(this.value * 2 ** (occurence-3) * 100);
-  }
 }
 
 class Dices {
+  private readonly MINIMAL_OCCURENCE_FOR_SPECIAL_SCORE_RULE = 3;
+
   private readonly dices: Map<number, number> = new Map([[1, 0],
     [2, 0],
     [3, 0],
@@ -70,11 +66,22 @@ class Dices {
   }
 
   computeScore(): Score {
-    let score = new Score(0);
+    let score = Score.of(0);
     this.dices.forEach((occurence, diceValue) => {
-      score = score.add(new Dice(diceValue).score(occurence));
+      if(occurence < this.MINIMAL_OCCURENCE_FOR_SPECIAL_SCORE_RULE) {
+        score = score.add(Score.of(Dice.of(diceValue).baseScore() * occurence));
+      } else {
+        score = score.add(this.computeNOfAKindScore(diceValue, occurence));
+      }
     });
     return score;
+  }
+
+  private computeNOfAKindScore(diceValue: number,occurence: number): Score {
+    if (diceValue === 1) {
+      return Score.of(1000 * 2 ** (occurence-3));
+    }
+    return Score.of(diceValue * 2 ** (occurence-3) * 100);
   }
 }
 
@@ -120,6 +127,6 @@ describe('Player turn', () => {
     playerTurnUseCase.execute(player, diceRoll);
 
     //Assert
-    expect(player.score).toEqual(new Score(expectedScore));
+    expect(player.score).toEqual(Score.of(expectedScore));
   });
 });
