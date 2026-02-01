@@ -69,8 +69,8 @@ class Dices {
   computeScore(): Score {
     let score = new Score(0);
     if(this.dices.length >= 3) {
-      if(this.hasNOfAKind(this.dices.length)) {
-        return this.computeNOfAKindScore(this.dices.length);
+      if(this.hasNOfAKind()) {
+        return this.computeNOfAKindScore();
       }
     }
     let index = 0;
@@ -81,15 +81,23 @@ class Dices {
     return score;
   }
 
-  private hasNOfAKind(count: number) {
-    return [...this.dicesMap.values()].some(value => value === count);
+  private hasNOfAKind() {
+    return [...this.dicesMap.values()].some(value => value >= 3);
   }
 
-  private computeNOfAKindScore(number: number): Score {
-    if (this.dices[0].isA(1)) {
-      return new Score(1000 * 2 ** (number-3));
+  private computeNOfAKindScore(): Score {
+    let diceValue: number = 0;
+    let diceOccurences: number = 0;
+    this.dicesMap.forEach((value, key) => {
+      if(value >= 3) {
+        diceValue = key;
+        diceOccurences = value;
+      }
+    });
+    if (diceValue === 1) {
+      return new Score(1000 * 2 ** (diceOccurences-3));
     }
-    return new Score(this.dices[0].getValue() * 2 ** (number-3) * 100);
+    return new Score(diceValue * 2 ** (diceOccurences-3) * 100);
   }
 }
 
