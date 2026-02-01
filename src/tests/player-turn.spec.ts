@@ -70,14 +70,16 @@ class Dices {
     let score = new Score(0);
     if(this.dices.length >= 3) {
       if(this.hasNOfAKind()) {
-        return this.computeNOfAKindScore();
+        score = score.add(this.computeNOfAKindScore());
       }
     }
-    let index = 0;
-    while(index < this.dices.length) {
-        score = score.add(this.dices[index].score());
-        index++;
-    }
+    this.dicesMap.forEach((value, key) => {
+      if(value < 3) {
+        for(let i = 0; i < value; i++) {
+          score = score.add(new Dice(key).score());
+        }
+      }
+    });
     return score;
   }
 
